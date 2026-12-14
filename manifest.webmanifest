@@ -1,0 +1,17 @@
+{
+  "name": "Rivendex — Asistente de partida D&D 2024",
+  "short_name": "Rivendex",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e5dac8",
+  "theme_color": "#e5dac8",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
