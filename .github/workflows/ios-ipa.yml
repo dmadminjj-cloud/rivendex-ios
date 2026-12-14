@@ -11,6 +11,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Preparar carpeta www
+        run: |
+          mkdir -p www
+          cp index.html icon.png manifest.webmanifest sw.js www/
       - run: npm install
       - run: npx cap add ios
       - run: npx cap sync ios
