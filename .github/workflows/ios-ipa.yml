@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Preparar carpeta www
         run: |
           mkdir -p www
@@ -20,15 +20,22 @@ jobs:
       - run: npx cap sync ios
       - name: Compilar App.xcarchive sin firma
         run: |
+          if [ -d "ios/App/App.xcworkspace" ]; then
+            TARGET_FLAG="-workspace ios/App/App.xcworkspace"
+          else
+            TARGET_FLAG="-project ios/App/App.xcodeproj"
+          fi
           xcodebuild \
-            -project ios/App/App.xcodeproj \
+            $TARGET_FLAG \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -archivePath build/App.xcarchive \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            EXPANDED_CODE_SIGN_IDENTITY="" \
             archive
       - name: Empaquetar Payload en Rivendex.ipa
         run: |
